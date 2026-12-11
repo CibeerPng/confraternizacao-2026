@@ -218,9 +218,9 @@ footer .marcas span::before{content:"";display:inline-block;width:9px;height:9px
         <!-- passo 2 -->
         <div class="passo" data-p="2">
           <p class="etq">Passo 2 de 3</p>
-          <h2>Seus dados</h2>
-          <label class="campo" id="c-nome"><span>Nome completo</span>
-            <input type="text" id="nome" autocomplete="name" maxlength="80" placeholder="Como você se chama?">
+          <h2>Dados do colaborador</h2>
+          <label class="campo" id="c-nome"><span>Nome do colaborador</span>
+            <input type="text" id="nome" autocomplete="name" maxlength="80" placeholder="Seu nome e sobrenome">
             <span class="msg"></span></label>
           <label class="campo" id="c-tel"><span>WhatsApp</span>
             <input type="tel" id="tel" autocomplete="tel" inputmode="numeric" maxlength="16" placeholder="(00) 00000-0000">
@@ -240,10 +240,10 @@ footer .marcas span::before{content:"";display:inline-block;width:9px;height:9px
         <!-- passo 3 -->
         <div class="passo" data-p="3">
           <p class="etq">Passo 3 de 3</p>
-          <h2 id="t3">Quem vem com você?</h2>
+          <h2 id="t3">Quem são seus convidados?</h2>
           <div id="familia">
             <div class="contador">
-              <div><b>Acompanhantes adultos</b><small>Sem contar você</small></div>
+              <div><b>Convidados adultos</b><small>Familiares, amigos... (sem contar você)</small></div>
               <div class="ctl" data-k="adultos"><button type="button" data-d="-1" aria-label="Menos adultos">−</button><output>0</output><button type="button" data-d="1" aria-label="Mais adultos">+</button></div>
             </div>
             <div class="contador">
@@ -272,7 +272,7 @@ footer .marcas span::before{content:"";display:inline-block;width:9px;height:9px
         <div class="links">
           <a id="agenda2" href="#" target="_blank" rel="noopener">Adicionar à agenda</a>
           <button type="button" id="editar">Corrigir minha resposta</button>
-          <button type="button" id="outro">Confirmar outra pessoa</button>
+          <button type="button" id="outro">Confirmar outro colaborador</button>
         </div>
       </div>
     </div>
@@ -288,7 +288,7 @@ footer .marcas span::before{content:"";display:inline-block;width:9px;height:9px
   Contamos com a presença de vocês e suas famílias!
 </footer>
 
-<script src="config.js?v=2"></script>
+<script src="config.js?v=3"></script>
 <script>
 {
 const URL_PLANILHA = (window.CONFIG && window.CONFIG.URL_PLANILHA) || "";
@@ -398,7 +398,7 @@ function irPara(n, quieto){
   if (n === 3) {
     const vai = st.vai === "sim";
     $("#familia").style.display = vai ? "" : "none";
-    $("#t3").textContent = vai ? "Quem vem com você?" : "Quer deixar um recado?";
+    $("#t3").textContent = vai ? "Quem são seus convidados?" : "Quer deixar um recado?";
     $("#tEnviar").textContent = vai ? "Confirmar presença" : "Enviar resposta";
   }
   $("#progresso").style.width = ({1:8, 2:40, 3:75, 4:100})[n] + "%";
@@ -478,14 +478,14 @@ async function enviar(d){
 }
 function textoIdade(v){ return v === "0" ? "<1" : v; }
 function mostraFeito(d, quieto){
-  const pessoas = d.vai ? 1 + d.adultos + d.criancas : 0;
+  const convidados = d.vai ? d.adultos + d.criancas : 0;
   $("#tFeito").textContent = d.vai ? `Presença confirmada, ${d.nome.split(" ")[0]}!` : `Obrigado por avisar, ${d.nome.split(" ")[0]}!`;
   $("#pFeito").textContent = d.vai ? "Já anotamos tudo. Nos vemos no dia 19!" : "Sentiremos sua falta. Se mudar de ideia, é só corrigir sua resposta.";
   const linhas = [["Empresa", d.empresa], ["Presença", d.vai ? "Sim" : "Não"]];
   if (d.vai) {
-    linhas.push(["Acompanhantes adultos", d.adultos], ["Crianças", d.criancas]);
+    linhas.push(["Convidados adultos", d.adultos], ["Crianças", d.criancas]);
     if (d.criancas) linhas.push(["Idades", d.idades.replace("<1", "menos de 1") + (d.idades ? " anos" : "")]);
-    linhas.push(["Total de pessoas", pessoas]);
+    linhas.push(["Total de convidados", convidados]);
   }
   $("#resumo").innerHTML = linhas.map(([a,b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("");
   $("#agenda2").style.display = d.vai ? "" : "none";
