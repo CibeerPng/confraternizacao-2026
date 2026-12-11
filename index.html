@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confraternização 2026 — Confirmação de presença</title>
+<meta name="description" content="Confirme sua presença na Confraternização 2026 — sábado, 19/12, a partir das 10h. Superação Contabilidade, Sete Bella Empreendimentos e WL Disk Entulho.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Confraternização 2026 — confirme sua presença">
+<meta property="og:description" content="Sábado, 19/12, a partir das 10h. Confirme até 15/12 — leva 1 minuto.">
+<meta property="og:image" content="https://cibeerpng.github.io/confraternizacao-2026/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#0d1530">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0d1530; --navy2:#16214a; --line:rgba(255,255,255,.12);
+  --wine:#8e1b2e; --wine2:#b02439; --sky:#1c94d2; --gold:#e6b450; --orange:#f08a1c;
+  --paper:#fff; --ink:#18203a; --muted:#5d6681; --soft:#eef1f7; --ok:#1f9d6b;
+  --r:22px; --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--navy);color:#fff;font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;
+  background-image:radial-gradient(1200px 600px at 50% -10%,#22306a 0%,transparent 60%),radial-gradient(800px 500px at 100% 100%,rgba(142,27,46,.35),transparent 60%);
+  background-attachment:fixed;min-height:100vh}
+h1,h2,h3,.mont{font-family:Montserrat,system-ui,sans-serif}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+
+/* ---------- topo ---------- */
+.hero{padding:20px 0 0}
+.foto{position:relative;border-radius:28px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(230,180,80,.35);
+  aspect-ratio:3/2;max-height:64vh;width:100%;animation:sobe 1s var(--ease) both}
+.foto img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block;transform:scale(1.06);animation:zoom 2.2s var(--ease) .1s forwards}
+.foto::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(transparent,rgba(13,21,48,.85))}
+.titulo{position:relative;margin:-92px auto 0;z-index:2;text-align:center;padding:0 12px}
+.titulo h1{margin:0;font-weight:800;font-size:clamp(34px,6.4vw,58px);line-height:1.04;letter-spacing:-.02em;animation:sobe .9s var(--ease) .35s both}
+.titulo p{margin:10px auto 0;max-width:560px;color:#d6dcef;font-size:17px;animation:sobe .9s var(--ease) .5s both}
+
+.info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:28px 0 0}
+.chip{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;
+  backdrop-filter:blur(6px);animation:sobe .8s var(--ease) both}
+.chip:nth-child(1){animation-delay:.6s}.chip:nth-child(2){animation-delay:.68s}.chip:nth-child(3){animation-delay:.76s}.chip:nth-child(4){animation-delay:.84s}
+.chip svg{flex:none;width:22px;height:22px;color:var(--gold);margin-top:2px}
+.chip small{display:block;color:#aab3cf;font-size:13px;line-height:1.3}
+.chip b{display:block;font-family:Montserrat,sans-serif;font-weight:700;font-size:15.5px;line-height:1.3}
+.chip a{color:#9fd6f3;font-size:13px;text-decoration:none;font-weight:700}
+.chip a:hover{text-decoration:underline}
+.chip.prazo{border-color:rgba(230,180,80,.5);background:rgba(230,180,80,.1)}
+@media(max-width:860px){.info{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.info{grid-template-columns:1fr}.titulo{margin-top:-64px}}
+
+/* ---------- cartão do formulário ---------- */
+main{padding:34px 0 40px}
+.card{background:var(--paper);color:var(--ink);border-radius:28px;max-width:640px;margin:0 auto;box-shadow:0 30px 70px -30px rgba(0,0,0,.65);
+  overflow:hidden;animation:sobe .9s var(--ease) .9s both}
+.barra{height:5px;background:var(--soft)}
+.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--wine),var(--sky));border-radius:0 4px 4px 0;transition:width .6s var(--ease)}
+.corpo{padding:26px clamp(18px,5vw,40px) 30px;transition:height .45s var(--ease)}
+.passo{display:none}
+.passo.on{display:block;animation:entra .5s var(--ease) both}
+.passo.on.volta{animation-name:entraV}
+.etq{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 4px}
+.passo h2{margin:0 0 18px;font-size:clamp(22px,4.4vw,27px);line-height:1.15;letter-spacing:-.01em}
+
+.empresas{display:grid;gap:12px}
+.emp{position:relative;display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;border:2px solid #e3e7f0;cursor:pointer;
+  transition:border-color .25s,box-shadow .25s,transform .25s var(--ease),background .25s}
+.emp:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(24,32,58,.4)}
+.emp input{position:absolute;opacity:0;pointer-events:none}
+.emp .cor{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;font:800 15px Montserrat,sans-serif}
+.emp b{font-family:Montserrat,sans-serif;font-size:16px;line-height:1.2;display:block}
+.emp small{color:var(--muted);font-size:13.5px}
+.emp .check{margin-left:auto;flex:none;width:26px;height:26px;border-radius:50%;border:2px solid #d3d8e4;display:grid;place-items:center;transition:all .25s var(--ease)}
+.emp .check svg{width:14px;height:14px;color:#fff;transform:scale(0);transition:transform .3s var(--ease)}
+.emp:has(input:checked){border-color:var(--c);background:color-mix(in srgb,var(--c) 7%,#fff)}
+.emp:has(input:checked) .check{background:var(--c);border-color:var(--c)}
+.emp:has(input:checked) .check svg{transform:scale(1)}
+.emp:has(input:focus-visible){outline:3px solid var(--sky);outline-offset:2px}
+
+label.campo{display:block;margin:0 0 16px}
+label.campo span{display:block;font-weight:700;font-size:14.5px;margin:0 0 6px}
+input[type=text],input[type=tel],textarea,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#f7f8fb;border:2px solid #e3e7f0;border-radius:14px;
+  padding:13px 15px;transition:border-color .2s,background .2s,box-shadow .2s;outline:none}
+textarea{min-height:92px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--sky);background:#fff;box-shadow:0 0 0 4px rgba(28,148,210,.15)}
+.erro input,.erro select{border-color:#d33a4c}
+.msg{display:block;color:#c3283b;font-size:13px;font-weight:700;margin-top:6px;min-height:0}
+
+.sn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 0 6px}
+.sn label{position:relative;cursor:pointer}
+.sn input{position:absolute;opacity:0}
+.sn span{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;padding:16px 10px;border-radius:16px;border:2px solid #e3e7f0;font-weight:700;
+  transition:all .25s var(--ease)}
+.sn span em{font-style:normal;font-size:26px;line-height:1}
+.sn span small{font-weight:600;color:var(--muted);font-size:13px}
+.sn label:hover span{transform:translateY(-2px)}
+.sn input:checked + span{border-color:var(--ok);background:#eefaf4}
+.sn input[value=nao]:checked + span{border-color:#9aa3b8;background:#f3f4f8}
+.sn input:focus-visible + span{outline:3px solid var(--sky);outline-offset:2px}
+
+.contador{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid #edf0f5}
+.contador:last-of-type{border-bottom:0}
+.contador b{display:block;font-family:Montserrat,sans-serif;font-size:16px}
+.contador small{color:var(--muted);font-size:13.5px}
+.ctl{display:flex;align-items:center;gap:6px;flex:none}
+.ctl button{width:44px;height:44px;border-radius:50%;border:2px solid #e3e7f0;background:#fff;color:var(--ink);font:700 22px/1 Montserrat,sans-serif;cursor:pointer;
+  display:grid;place-items:center;transition:all .2s var(--ease)}
+.ctl button:hover:not(:disabled){border-color:var(--sky);color:var(--sky)}
+.ctl button:active:not(:disabled){transform:scale(.9)}
+.ctl button:disabled{opacity:.35;cursor:default}
+.ctl output{width:34px;text-align:center;font:800 22px Montserrat,sans-serif;display:inline-block}
+.ctl output.pula{animation:pula .35s var(--ease)}
+
+.idades{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:4px 0 8px}
+.idades label{animation:entra .4s var(--ease) both}
+.idades span{font-size:13px;font-weight:700;color:var(--muted);display:block;margin:0 0 4px}
+.box-idades{overflow:hidden;transition:opacity .3s}
+.box-idades:empty{display:none}
+
+.acoes{display:flex;gap:10px;margin-top:22px}
+.btn{appearance:none;border:0;cursor:pointer;font:700 16px Montserrat,sans-serif;border-radius:16px;padding:15px 22px;min-height:52px;
+  transition:transform .2s var(--ease),box-shadow .25s,background .25s,opacity .2s;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.btn:active{transform:scale(.97)}
+.btn.pri{flex:1;color:#fff;background:linear-gradient(135deg,var(--wine2),var(--wine));box-shadow:0 12px 26px -12px rgba(142,27,46,.8)}
+.btn.pri:hover{box-shadow:0 16px 30px -12px rgba(142,27,46,.9);transform:translateY(-1px)}
+.btn.sec{background:var(--soft);color:var(--ink)}
+.btn.sec:hover{background:#e3e7f0}
+.btn:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.btn[disabled]{opacity:.7;cursor:progress}
+.spin{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:gira .7s linear infinite;display:none}
+.enviando .spin{display:block}
+
+.resumo{background:var(--soft);border-radius:18px;padding:16px 18px;margin:6px 0 4px}
+.resumo div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed #d6dbe6;font-size:15px}
+.resumo div:last-child{border:0}
+.resumo dt{color:var(--muted)}
+.resumo dd{margin:0;font-weight:700;text-align:right}
+
+.feito{text-align:center;padding:10px 0 4px}
+.selo{width:84px;height:84px;margin:4px auto 16px;border-radius:50%;background:linear-gradient(135deg,#25b37b,var(--ok));display:grid;place-items:center;
+  box-shadow:0 16px 34px -12px rgba(31,157,107,.7);animation:selo .7s var(--ease) both}
+.selo svg{width:40px;height:40px;color:#fff;stroke-dasharray:30;stroke-dashoffset:30;animation:traco .5s .35s var(--ease) forwards}
+.feito h2{margin-bottom:8px}
+.feito p{color:var(--muted);margin:0 auto 18px;max-width:420px}
+.feito .resumo{text-align:left}
+.links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.links a,.links button{font:700 14.5px Montserrat,sans-serif;color:var(--wine);background:none;border:2px solid #ecd6da;border-radius:14px;padding:11px 16px;cursor:pointer;
+  text-decoration:none;transition:all .2s}
+.links a:hover,.links button:hover{background:#fbf2f3;border-color:var(--wine)}
+.aviso{background:#fff6e3;border:1px solid #f1dca9;color:#6b5418;border-radius:14px;padding:12px 14px;font-size:14px;margin:0 0 16px}
+.aviso.err{background:#fdecee;border-color:#f3c2c9;color:#8a1f2e}
+
+footer{text-align:center;color:#aab3cf;font-size:14px;padding:6px 0 36px}
+footer .marcas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-bottom:8px;font-family:Montserrat,sans-serif;font-weight:700;color:#e6eaf6}
+footer .marcas span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:8px;vertical-align:1px}
+
+@keyframes sobe{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes zoom{to{transform:scale(1)}}
+@keyframes entra{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes entraV{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+@keyframes pula{40%{transform:scale(1.3)}}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes selo{from{opacity:0;transform:scale(.4)}60%{transform:scale(1.08)}to{opacity:1;transform:scale(1)}}
+@keyframes traco{to{stroke-dashoffset:0}}
+@keyframes treme{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.treme{animation:treme .4s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}.foto img{transform:none}}
+</style>
+</head>
+<body>
+
+<header class="hero wrap">
+  <div class="foto"><img src="capa.jpg" alt="Superação Contabilidade, Sete Bella Empreendimentos e WL Disk Entulho" fetchpriority="high"></div>
+  <div class="titulo">
+    <h1>Confraternização 2026</h1>
+    <p>Um dia especial para celebrarmos juntos as conquistas deste ano. Traga sua família!</p>
+  </div>
+
+  <div class="info">
+    <div class="chip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      <div><small>Data</small><b>Sábado, 19/12/2026</b><a id="agenda" href="#" target="_blank" rel="noopener">Adicionar à agenda</a></div>
+    </div>
+    <div class="chip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <div><small>Horário</small><b>A partir das 10h</b></div>
+    </div>
+    <div class="chip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      <div><small>Local</small><b>Rua 19, Qd. 49, Lt. 29 — Jardim Oriente</b><small>Rua da Magazine Luiza, 2ª quadra</small></div>
+    </div>
+    <div class="chip prazo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l4 4L19 6"/></svg>
+      <div><small>Confirme até</small><b>15/12/2026</b><small id="faltam"></small></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" aria-live="polite">
+    <div class="barra"><i id="progresso"></i></div>
+    <div class="corpo" id="corpo">
+      <form id="form" novalidate>
+
+        <!-- passo 1 -->
+        <div class="passo on" data-p="1">
+          <p class="etq">Passo 1 de 3</p>
+          <h2>De qual empresa você é?</h2>
+          <div class="empresas" id="empresas"></div>
+          <span class="msg" id="m-empresa"></span>
+          <div class="acoes"><button type="button" class="btn pri" data-ir="2">Continuar</button></div>
+        </div>
+
+        <!-- passo 2 -->
+        <div class="passo" data-p="2">
+          <p class="etq">Passo 2 de 3</p>
+          <h2>Seus dados</h2>
+          <label class="campo" id="c-nome"><span>Nome completo</span>
+            <input type="text" id="nome" autocomplete="name" maxlength="80" placeholder="Como você se chama?">
+            <span class="msg"></span></label>
+          <label class="campo" id="c-tel"><span>WhatsApp</span>
+            <input type="tel" id="tel" autocomplete="tel" inputmode="numeric" maxlength="16" placeholder="(00) 00000-0000">
+            <span class="msg"></span></label>
+          <span style="display:block;font-weight:700;font-size:14.5px;margin:0 0 6px">Você vai comparecer?</span>
+          <div class="sn" id="sn">
+            <label><input type="radio" name="vai" value="sim"><span><em>🎉</em>Sim, eu vou!<small>Conte comigo</small></span></label>
+            <label><input type="radio" name="vai" value="nao"><span><em>🙏</em>Não poderei<small>Fica pra próxima</small></span></label>
+          </div>
+          <span class="msg" id="m-vai"></span>
+          <div class="acoes">
+            <button type="button" class="btn sec" data-ir="1" aria-label="Voltar">←</button>
+            <button type="button" class="btn pri" data-ir="3">Continuar</button>
+          </div>
+        </div>
+
+        <!-- passo 3 -->
+        <div class="passo" data-p="3">
+          <p class="etq">Passo 3 de 3</p>
+          <h2 id="t3">Quem vem com você?</h2>
+          <div id="familia">
+            <div class="contador">
+              <div><b>Acompanhantes adultos</b><small>Sem contar você</small></div>
+              <div class="ctl" data-k="adultos"><button type="button" data-d="-1" aria-label="Menos adultos">−</button><output>0</output><button type="button" data-d="1" aria-label="Mais adultos">+</button></div>
+            </div>
+            <div class="contador">
+              <div><b>Crianças</b><small>Até 17 anos</small></div>
+              <div class="ctl" data-k="criancas"><button type="button" data-d="-1" aria-label="Menos crianças">−</button><output>0</output><button type="button" data-d="1" aria-label="Mais crianças">+</button></div>
+            </div>
+            <div class="box-idades" id="idades"></div>
+            <span class="msg" id="m-idades"></span>
+          </div>
+          <label class="campo" style="margin-top:14px"><span>Recado <small style="font-weight:600;color:var(--muted)">(opcional)</small></span>
+            <textarea id="recado" maxlength="400" placeholder="Restrição alimentar, observação ou só um oi 😊"></textarea></label>
+          <div class="aviso err" id="falha" hidden></div>
+          <div class="acoes">
+            <button type="button" class="btn sec" data-ir="2" aria-label="Voltar">←</button>
+            <button type="submit" class="btn pri" id="enviar"><span class="spin"></span><span id="tEnviar">Confirmar presença</span></button>
+          </div>
+        </div>
+      </form>
+
+      <!-- concluído -->
+      <div class="passo feito" data-p="4">
+        <div class="selo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h2 id="tFeito">Presença confirmada!</h2>
+        <p id="pFeito">Obrigado! Já anotamos tudo por aqui.</p>
+        <dl class="resumo" id="resumo"></dl>
+        <div class="links">
+          <a id="agenda2" href="#" target="_blank" rel="noopener">Adicionar à agenda</a>
+          <button type="button" id="editar">Corrigir minha resposta</button>
+          <button type="button" id="outro">Confirmar outra pessoa</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="marcas">
+    <span style="--c:#b02439">Superação Contabilidade</span>
+    <span style="--c:#1c94d2">Sete Bella Empreendimentos</span>
+    <span style="--c:#f08a1c">WL Disk Entulho</span>
+  </div>
+  Contamos com a presença de vocês e suas famílias!
+</footer>
+
+<script src="config.js?v=1"></script>
+<script>
+{
+const URL_PLANILHA = (window.CONFIG && window.CONFIG.URL_PLANILHA) || "";
+const EMPRESAS = [
+  {id:"Superação Contabilidade", sigla:"S", cor:"#9e1f33", sub:"Contabilidade"},
+  {id:"Sete Bella Empreendimentos", sigla:"7B", cor:"#1c94d2", sub:"Empreendimentos"},
+  {id:"WL Disk Entulho", sigla:"WL", cor:"#f08a1c", sub:"Caçambas e entulho"},
+];
+const MAX = {adultos:10, criancas:10};
+const CHAVE = "confra2026";
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const st = {empresa:"", nome:"", tel:"", vai:"", adultos:0, criancas:0, idades:[], recado:""};
+let passo = 1;
+
+/* agenda + contagem regressiva */
+const gcal = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Confraternização 2026") +
+  "&dates=20261219T100000/20261219T180000&ctz=America/Sao_Paulo&location=" + encodeURIComponent("Rua 19, Quadra 49, Lote 29 - Jardim Oriente") +
+  "&details=" + encodeURIComponent("Superação Contabilidade · Sete Bella Empreendimentos · WL Disk Entulho");
+$("#agenda").href = gcal; $("#agenda2").href = gcal;
+(() => {
+  const hoje = new Date(); hoje.setHours(0,0,0,0);
+  const d = Math.round((new Date(2026,11,15) - hoje) / 864e5);
+  $("#faltam").textContent = d > 1 ? `Faltam ${d} dias` : d === 1 ? "Último dia é amanhã" : d === 0 ? "Hoje é o último dia!" : "";
+})();
+
+/* empresas */
+$("#empresas").innerHTML = EMPRESAS.map((e,i) => `
+  <label class="emp" style="--c:${e.cor}">
+    <input type="radio" name="empresa" value="${esc(e.id)}">
+    <span class="cor" style="background:${e.cor}">${e.sigla}</span>
+    <span><b>${esc(e.id)}</b><small>${esc(e.sub)}</small></span>
+    <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+  </label>`).join("");
+document.querySelectorAll("input[name=empresa]").forEach(r => r.addEventListener("change", () => {
+  st.empresa = r.value; $("#m-empresa").textContent = "";
+  salvarRascunho(); setTimeout(() => irPara(2), 280);
+}));
+
+/* telefone com máscara */
+const tel = $("#tel");
+tel.addEventListener("input", () => {
+  let d = tel.value.replace(/\D/g, "").slice(0, 11);
+  let v = d;
+  if (d.length > 2) v = `(${d.slice(0,2)}) ` + (d.length > 10 ? d.slice(2,7) + "-" + d.slice(7) : d.length > 6 ? d.slice(2,6) + "-" + d.slice(6) : d.slice(2));
+  else if (d.length) v = "(" + d;
+  tel.value = v; st.tel = v; limpaErro("#c-tel"); salvarRascunho();
+});
+$("#nome").addEventListener("input", e => { st.nome = e.target.value; limpaErro("#c-nome"); salvarRascunho(); });
+$("#recado").addEventListener("input", e => { st.recado = e.target.value; salvarRascunho(); });
+document.querySelectorAll("input[name=vai]").forEach(r => r.addEventListener("change", () => {
+  st.vai = r.value; $("#m-vai").textContent = ""; salvarRascunho();
+}));
+
+/* contadores */
+document.querySelectorAll(".ctl").forEach(c => {
+  c.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const k = c.dataset.k, n = Math.max(0, Math.min(MAX[k], st[k] + +b.dataset.d));
+    if (n === st[k]) return;
+    st[k] = n; atualizaContadores(true); if (k === "criancas") desenhaIdades(); salvarRascunho();
+  });
+});
+function atualizaContadores(anima){
+  document.querySelectorAll(".ctl").forEach(c => {
+    const k = c.dataset.k, o = c.querySelector("output");
+    if (o.textContent !== String(st[k])) { o.textContent = st[k]; if (anima){ o.classList.remove("pula"); void o.offsetWidth; o.classList.add("pula"); } }
+    c.querySelector("[data-d='-1']").disabled = st[k] <= 0;
+    c.querySelector("[data-d='1']").disabled = st[k] >= MAX[k];
+  });
+}
+function desenhaIdades(){
+  const box = $("#idades");
+  st.idades = st.idades.slice(0, st.criancas);
+  const atuais = box.querySelectorAll("select").length;
+  if (st.criancas === 0) { box.innerHTML = ""; $("#m-idades").textContent = ""; return; }
+  if (!atuais) box.innerHTML = `<div class="idades"></div>`;
+  const grid = box.querySelector(".idades");
+  while (grid.children.length > st.criancas) grid.lastElementChild.remove();
+  const opcoes = `<option value="">Idade…</option><option value="0">Menos de 1 ano</option>` +
+    Array.from({length:17}, (_,i) => `<option value="${i+1}">${i+1} ${i ? "anos" : "ano"}</option>`).join("");
+  for (let i = grid.children.length; i < st.criancas; i++) {
+    const l = document.createElement("label");
+    l.innerHTML = `<span>Idade da ${i+1}ª criança</span><select data-i="${i}">${opcoes}</select>`;
+    const s = l.querySelector("select");
+    if (st.idades[i] != null && st.idades[i] !== "") s.value = st.idades[i];
+    s.addEventListener("change", () => { st.idades[i] = s.value; l.classList.remove("erro"); $("#m-idades").textContent = ""; salvarRascunho(); });
+    grid.appendChild(l);
+  }
+}
+
+/* navegação */
+document.querySelectorAll("[data-ir]").forEach(b => b.addEventListener("click", () => {
+  const alvo = +b.dataset.ir;
+  if (alvo > passo && !valida(passo)) return;
+  irPara(alvo);
+}));
+function irPara(n, quieto){
+  const corpo = $("#corpo"), h0 = corpo.offsetHeight;
+  const volta = n < passo;
+  passo = n;
+  document.querySelectorAll(".passo").forEach(p => {
+    const on = +p.dataset.p === n;
+    p.classList.toggle("on", on); p.classList.toggle("volta", on && volta);
+  });
+  if (n === 3) {
+    const vai = st.vai === "sim";
+    $("#familia").style.display = vai ? "" : "none";
+    $("#t3").textContent = vai ? "Quem vem com você?" : "Quer deixar um recado?";
+    $("#tEnviar").textContent = vai ? "Confirmar presença" : "Enviar resposta";
+  }
+  $("#progresso").style.width = ({1:8, 2:40, 3:75, 4:100})[n] + "%";
+  /* altura suave do cartão */
+  const h1 = corpo.scrollHeight;
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && Math.abs(h1 - h0) > 4) {
+    corpo.style.height = h0 + "px"; void corpo.offsetHeight;
+    corpo.style.height = h1 + "px";
+    corpo.addEventListener("transitionend", function f(){ corpo.style.height = ""; corpo.removeEventListener("transitionend", f); });
+  }
+  const card = document.querySelector(".card").getBoundingClientRect();
+  if (!quieto && (card.top < 0 || card.top > innerHeight * .6)) document.querySelector(".card").scrollIntoView({behavior:"smooth", block:"start"});
+  const foco = document.querySelector(`.passo[data-p="${n}"] input:not([type=radio]), .passo[data-p="${n}"] h2`);
+  if (n === 2 && foco && !st.nome && matchMedia("(pointer:fine)").matches) setTimeout(() => $("#nome").focus({preventScroll:true}), 350);
+}
+
+/* validação */
+function erro(sel, txt){ const c = $(sel); c.classList.add("erro"); c.querySelector(".msg").textContent = txt; }
+function limpaErro(sel){ const c = $(sel); c.classList.remove("erro"); c.querySelector(".msg").textContent = ""; }
+function sacode(){ const c = document.querySelector(".passo.on"); c.classList.remove("treme"); void c.offsetWidth; c.classList.add("treme"); }
+function valida(p){
+  let ok = true;
+  if (p === 1 && !st.empresa) { $("#m-empresa").textContent = "Escolha a sua empresa."; ok = false; }
+  if (p === 2) {
+    st.nome = $("#nome").value.trim().replace(/\s+/g, " ");
+    if (st.nome.split(" ").length < 2 || st.nome.length < 5) { erro("#c-nome", "Escreva nome e sobrenome."); ok = false; }
+    if (tel.value.replace(/\D/g, "").length < 10) { erro("#c-tel", "Informe o WhatsApp com DDD."); ok = false; }
+    if (!st.vai) { $("#m-vai").textContent = "Conta pra gente se você vai."; ok = false; }
+  }
+  if (p === 3 && st.vai === "sim") {
+    document.querySelectorAll("#idades select").forEach((s,i) => { if (s.value === "") { s.parentElement.classList.add("erro"); ok = false; } });
+    if (!ok) $("#m-idades").textContent = "Informe a idade de cada criança.";
+  }
+  if (!ok) sacode();
+  return ok;
+}
+
+/* envio */
+$("#form").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!valida(3)) return;
+  const vai = st.vai === "sim";
+  const dados = {
+    empresa: st.empresa, nome: st.nome, telefone: st.tel, vai,
+    adultos: vai ? st.adultos : 0, criancas: vai ? st.criancas : 0,
+    idades: vai ? st.idades.map(textoIdade).join(", ") : "",
+    recado: $("#recado").value.trim()
+  };
+  const btn = $("#enviar"), falha = $("#falha");
+  falha.hidden = true; btn.disabled = true; btn.classList.add("enviando"); $("#tEnviar").textContent = "Enviando…";
+  try {
+    if (!URL_PLANILHA) throw new Error("sem-url");
+    await enviar(dados);
+    try { localStorage.setItem(CHAVE, JSON.stringify({...st, enviadoEm: Date.now()})); localStorage.removeItem(CHAVE + "-rascunho"); } catch(_){}
+    mostraFeito(dados);
+  } catch (err) {
+    falha.textContent = err.message === "sem-url"
+      ? "O site ainda não está ligado à planilha. Avise a organização."
+      : "Não conseguimos enviar agora. Verifique sua internet e tente de novo.";
+    falha.hidden = false; sacode();
+  } finally {
+    btn.disabled = false; btn.classList.remove("enviando");
+    $("#tEnviar").textContent = vai ? "Confirmar presença" : "Enviar resposta";
+  }
+});
+async function enviar(d){
+  const corpo = JSON.stringify(d);
+  try {
+    const r = await fetch(URL_PLANILHA, {method:"POST", body: corpo});
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.erro || "falha");
+  } catch (e) {
+    if (e.message && e.message !== "Failed to fetch" && !/NetworkError|Load failed|JSON/i.test(e.message)) throw e;
+    /* plano B: alguns celulares bloqueiam a resposta; o envio em si ainda funciona */
+    await fetch(URL_PLANILHA, {method:"POST", mode:"no-cors", body: corpo});
+  }
+}
+function textoIdade(v){ return v === "0" ? "<1" : v; }
+function mostraFeito(d, quieto){
+  const pessoas = d.vai ? 1 + d.adultos + d.criancas : 0;
+  $("#tFeito").textContent = d.vai ? `Presença confirmada, ${d.nome.split(" ")[0]}!` : `Obrigado por avisar, ${d.nome.split(" ")[0]}!`;
+  $("#pFeito").textContent = d.vai ? "Já anotamos tudo. Nos vemos no dia 19!" : "Sentiremos sua falta. Se mudar de ideia, é só corrigir sua resposta.";
+  const linhas = [["Empresa", d.empresa], ["Presença", d.vai ? "Sim" : "Não"]];
+  if (d.vai) {
+    linhas.push(["Acompanhantes adultos", d.adultos], ["Crianças", d.criancas]);
+    if (d.criancas) linhas.push(["Idades", d.idades.replace("<1", "menos de 1") + (d.idades ? " anos" : "")]);
+    linhas.push(["Total de pessoas", pessoas]);
+  }
+  $("#resumo").innerHTML = linhas.map(([a,b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("");
+  $("#agenda2").style.display = d.vai ? "" : "none";
+  irPara(4, quieto);
+}
+$("#editar").addEventListener("click", () => irPara(2));
+$("#outro").addEventListener("click", () => {
+  Object.assign(st, {nome:"", tel:"", vai:"", adultos:0, criancas:0, idades:[], recado:""});
+  $("#nome").value = ""; tel.value = ""; $("#recado").value = "";
+  document.querySelectorAll("input[name=vai]").forEach(r => r.checked = false);
+  atualizaContadores(); desenhaIdades();
+  try { localStorage.removeItem(CHAVE); } catch(_){}
+  irPara(1);
+});
+
+/* rascunho e resposta anterior */
+function salvarRascunho(){ try { localStorage.setItem(CHAVE + "-rascunho", JSON.stringify(st)); } catch(_){} }
+function preenche(s){
+  Object.assign(st, s);
+  st.adultos = Math.min(MAX.adultos, +st.adultos || 0); st.criancas = Math.min(MAX.criancas, +st.criancas || 0);
+  st.idades = Array.isArray(st.idades) ? st.idades : [];
+  const e = document.querySelector(`input[name=empresa][value="${CSS.escape(st.empresa || "")}"]`); if (e) e.checked = true;
+  $("#nome").value = st.nome || ""; tel.value = st.tel || ""; $("#recado").value = st.recado || "";
+  const v = document.querySelector(`input[name=vai][value="${st.vai}"]`); if (v) v.checked = true;
+  atualizaContadores(); desenhaIdades();
+}
+let anterior = null, rasc = null;
+try { anterior = JSON.parse(localStorage.getItem(CHAVE)); rasc = JSON.parse(localStorage.getItem(CHAVE + "-rascunho")); } catch(_){}
+if (anterior && anterior.empresa) {
+  preenche(anterior);
+  const vai = st.vai === "sim";
+  mostraFeito({empresa: st.empresa, nome: st.nome, vai, adultos: st.adultos, criancas: st.criancas, idades: st.idades.map(textoIdade).join(", ")}, true);
+  $("#pFeito").textContent = "Você já respondeu por este celular. Pode corrigir quando quiser.";
+} else {
+  if (rasc) preenche(rasc);
+  atualizaContadores();
+  $("#progresso").style.width = "8%";
+}
+}
+</script>
+</body>
+</html>
